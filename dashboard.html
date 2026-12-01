@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NutriSmart</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-p="dashboard">
+  <main class="dashboard-layout">
+    <section class="card full dashboard-hero" aria-labelledby="saludo">
+      <div class="hero-copy">
+        <p class="dashboard-eyebrow">TU RESUMEN DE HOY <span id="fecha"></span></p>
+        <h1 id="saludo"></h1>
+        <p class="hero-description">Cada elección cuenta. Aquí tienes una guía amable para acompañar tu día, sin buscar la perfección.</p>
+        <a class="dashboard-link" href="registro.html">Registrar una comida <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="calorie-panel">
+        <div class="calorie-heading">
+          <span class="dashboard-icon" aria-hidden="true">⚡</span>
+          <div>
+            <h2>Tu energía de hoy</h2>
+            <p>Registrado hoy / referencia estimada para un día</p>
+          </div>
+        </div>
+        <p class="calorie-value" id="kcal"></p>
+        <p class="calorie-caption">La cifra está en kilocalorías (kcal), una unidad de energía; no mide tu peso.</p>
+        <div class="barra calorie-bar" role="progressbar" aria-label="Progreso de calorías registradas" aria-valuemin="0" aria-valuemax="100">
+          <i id="barra"></i>
+        </div>
+        <div class="calorie-footer">
+          <span id="sem" class="sem"></span>
+          <span class="calorie-hint">Orientativa, no una meta obligatoria.</span>
+        </div>
+        <details class="calorie-explainer">
+          <summary>¿Cómo se calcula esta referencia?</summary>
+          <div class="calorie-explainer-copy">
+            <p>Las kcal registradas suman los valores aproximados de los alimentos que agregaste; dependen de la porción y preparación.</p>
+            <p id="sexoCalculo"></p>
+            <p id="calorieEquation"></p>
+            <p id="calorieReference"></p>
+            <p>Se usa un factor general fijo de actividad (1,4) y se ajusta en 300 kcal según el objetivo elegido. No se mide tu actividad real ni sustituye la orientación de un profesional.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card dashboard-card macro-card" aria-labelledby="macro-title">
+      <div class="section-heading">
+        <span class="dashboard-icon macro-icon" aria-hidden="true">🥗</span>
+        <div>
+          <p class="dashboard-eyebrow">LO QUE REGISTRASTE</p>
+          <h2 id="macro-title">Nutrición del día</h2>
+        </div>
+      </div>
+      <p class="section-description">Estos nutrientes cumplen funciones distintas. Las barras muestran su proporción entre los alimentos que agregaste hoy.</p>
+      <div id="macros"></div>
+      <p class="component-footnote">Aún no es un plan nutricional: es un resumen de tus registros.</p>
+    </section>
+
+    <section class="card dashboard-card water-card" aria-labelledby="water-title">
+      <div class="section-heading">
+        <span class="dashboard-icon water-icon" aria-hidden="true">💧</span>
+        <div>
+          <p class="dashboard-eyebrow">UN VASO A LA VEZ</p>
+          <h2 id="water-title">Hidratación</h2>
+        </div>
+      </div>
+      <p class="section-description">Registra los vasos de agua que tomas durante el día. Usa + para sumar y − si necesitas corregir.</p>
+      <div class="vasos" id="vasos"></div>
+      <p id="aguaTxt" class="water-count" aria-live="polite"></p>
+      <p class="water-note">8 vasos es una referencia visual; tus necesidades pueden variar.</p>
+      <div class="water-actions">
+        <button id="masAgua" type="button">＋ Añadir vaso</button>
+        <button id="menosAgua" class="water-remove" type="button">− Corregir</button>
+      </div>
+    </section>
+
+    <section class="card full dashboard-card advice-card" aria-labelledby="advice-title">
+      <span class="dashboard-icon advice-icon" aria-hidden="true">🌿</span>
+      <div>
+        <p class="dashboard-eyebrow">UNA IDEA PARA TI</p>
+        <h2 id="advice-title">Un pequeño siguiente paso</h2>
+        <p class="section-description">Una sugerencia sencilla basada en lo que has registrado hoy. Elige lo que se adapte a ti.</p>
+        <div class="tip" id="consejo" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <script src="js/datos.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ayuda.js"></script>
+</body>
+</html>

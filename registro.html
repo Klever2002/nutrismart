@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registrar alimentos · NutriSmart</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-p="registro">
+  <main class="page-layout registro-layout">
+    <section class="page-hero registro-hero">
+      <div>
+        <p class="page-eyebrow">TU BITÁCORA PERSONAL</p>
+        <h1>Alimenta tu día,<br><span>un registro a la vez.</span></h1>
+        <p>Elige el momento, explora por categorías y agrega lo que comiste. Cada registro te ayuda a ver tu día con más claridad.</p>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">🥑<span>🍓</span></div>
+    </section>
+
+    <section class="card food-browser" aria-labelledby="food-title">
+      <div class="section-title">
+        <div>
+          <p class="page-eyebrow">EXPLORA Y ELIGE</p>
+          <h2 id="food-title">¿Qué vas a registrar?</h2>
+        </div>
+        <span class="food-count" id="foodCount" aria-live="polite"></span>
+      </div>
+      <label class="meal-label" for="comida">Momento del día</label>
+      <select id="comida" aria-describedby="mealHint">
+        <option value="Desayuno">Desayuno</option>
+        <option value="Almuerzo">Almuerzo</option>
+        <option value="Merienda">Merienda</option>
+        <option value="Cena">Cena</option>
+      </select>
+      <p class="field-hint" id="mealHint">Un desayuno que registras queda guardado en tu resumen diario.</p>
+
+      <div class="food-tools">
+        <label class="search-wrap" for="buscar">
+          <span aria-hidden="true">⌕</span>
+          <input id="buscar" type="search" placeholder="Busca un alimento..." autocomplete="off">
+        </label>
+        <button id="escanear" class="scan-button" type="button">📷 Sugerir al azar</button>
+      </div>
+      <p class="field-hint scan-hint">La sugerencia al azar es una demostración; revisa el alimento antes de agregarlo.</p>
+      <div id="resultado" aria-live="polite" aria-atomic="true"></div>
+      <div class="category-list" id="categorias" role="group" aria-label="Filtrar alimentos por categoría"></div>
+      <p class="field-hint category-hint" id="categoryHint">Selecciona una categoría para explorar opciones.</p>
+      <div id="lista" class="food-list" aria-live="polite"></div>
+    </section>
+
+    <section class="card today-card" aria-labelledby="today-title">
+      <div class="section-title">
+        <div>
+          <p class="page-eyebrow">TU PROGRESO DE HOY</p>
+          <h2 id="today-title">Lo que has comido</h2>
+        </div>
+        <span class="today-badge" id="todayCount" aria-live="polite">0 registros</span>
+      </div>
+      <p class="section-description">Aquí aparecen los alimentos que agregaste. Si te equivocaste, puedes quitarlos sin perder los demás.</p>
+      <div id="hoy" class="today-list" aria-live="polite"></div>
+      <div class="today-summary" id="todaySummary"></div>
+    </section>
+  </main>
+  <script src="js/datos.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ayuda.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guía de bienestar · NutriSmart</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-p="informacion">
+  <main class="page-layout information-layout">
+    <section class="page-hero information-hero">
+      <div>
+        <p class="page-eyebrow">IDEAS PRÁCTICAS, SIN PRESIONES</p>
+        <h1>Aprende a cuidarte<br><span>a tu propio ritmo.</span></h1>
+        <p>Explora consejos sencillos sobre alimentación e hidratación. No hay una sola forma correcta: encuentra lo que funciona para ti.</p>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">🌱<span>✨</span></div>
+    </section>
+
+    <section class="card guide-card" aria-labelledby="guide-title">
+      <div class="section-title">
+        <div>
+          <p class="page-eyebrow">GUÍA INTERACTIVA</p>
+          <h2 id="guide-title">¿Qué te gustaría conocer?</h2>
+        </div>
+      </div>
+      <p class="section-description">Selecciona un tema y la guía se actualizará con ideas relacionadas.</p>
+      <div class="topic-tabs" id="topicTabs" role="group" aria-label="Temas de bienestar"></div>
+      <article class="topic-content" id="topicContent" aria-live="polite" aria-atomic="true"></article>
+    </section>
+
+    <section class="card goal-card" aria-labelledby="goal-title">
+      <div class="section-title">
+        <div>
+          <p class="page-eyebrow">DATOS DE TU ESTIMACIÓN</p>
+          <h2 id="goal-title">Ajusta tus preferencias</h2>
+        </div>
+        <span class="goal-icon" aria-hidden="true">🌼</span>
+      </div>
+      <p class="section-description">Puedes cambiar estos datos sin perder tus registros. La referencia de energía es aproximada.</p>
+      <label class="meal-label" for="sexoInfo">Sexo usado por la fórmula</label>
+      <select id="sexoInfo" aria-describedby="sexoInfoHint">
+        <option value="">Selecciona una opción</option>
+        <option value="femenino">Femenino</option>
+        <option value="masculino">Masculino</option>
+      </select>
+      <p class="field-hint" id="sexoInfoHint"></p>
+      <label class="meal-label" for="metaInfo">Mi objetivo actual</label>
+      <select id="metaInfo">
+        <option value="mantener">Mantener mi peso</option>
+        <option value="bajar">Bajar de peso</option>
+        <option value="subir">Subir de peso</option>
+      </select>
+      <div class="goal-tip" id="goalTip" aria-live="polite" aria-atomic="true"></div>
+      <p class="disclaimer">Esta guía ofrece información general y no sustituye la orientación de un profesional de salud.</p>
+    </section>
+
+    <section class="card full purpose-card">
+      <span class="purpose-icon" aria-hidden="true">💚</span>
+      <div>
+        <p class="page-eyebrow">EL PROPÓSITO DE NUTRISMART</p>
+        <h2>Observar, aprender y avanzar sin culpas.</h2>
+        <p class="section-description">El registro es una herramienta para conocerte mejor, no una calificación. Tus necesidades cambian de un día a otro; la constancia amable importa más que hacerlo perfecto.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/datos.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ayuda.js"></script>
+</body>
+</html>
